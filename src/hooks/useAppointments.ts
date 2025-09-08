@@ -13,7 +13,6 @@ export function useAppointments() {
   const [appointments, setAppointments] = useState<Appointment[]>([])
   const [loading, setLoading] = useState(false)
 
-  // 🔹 Cargar todas las citas
   const loadAppointments = async () => {
     setLoading(true)
     try {
@@ -26,7 +25,6 @@ export function useAppointments() {
     }
   }
 
-  // 🔹 Crear una cita
   const addAppointment = async (data: Partial<Appointment>) => {
     try {
       const newAppointment = await createAppointment(data)
@@ -37,7 +35,6 @@ export function useAppointments() {
     }
   }
 
-  // 🔹 Editar una cita
   const editAppointment = async (id: string, data: Partial<Appointment>) => {
     try {
       const updated = await updateAppointmentById(id, data)
@@ -50,7 +47,6 @@ export function useAppointments() {
     }
   }
 
-  // 🔹 Eliminar una cita
   const removeAppointment = async (id: string) => {
     try {
       await deleteAppointmentById(id)
@@ -61,7 +57,6 @@ export function useAppointments() {
     }
   }
 
-  // Cargar citas al inicio
   useEffect(() => {
     loadAppointments()
   }, [])

@@ -1,4 +1,3 @@
-// src/services/appointments.ts
 import { Appointment } from "../interfaces/appointment"
 
 async function handleResponse(response: Response) {

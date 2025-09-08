@@ -1,7 +1,6 @@
 "use client"
 import { useState } from "react"
 import { useAppointments } from "@/hooks/useAppointments"
-import toast from "react-hot-toast"
 
 export default function AppointmentTable() {
   const { appointments, loading, removeAppointment } = useAppointments()

@@ -1,4 +1,3 @@
-// src/app/api/appointments/route.ts
 import { NextResponse } from "next/server";
 import { getAppointments, addAppointment } from "@/lib/db";
 import { Appointment, AppointmentStatus } from "@/interfaces/appointment";
@@ -34,7 +33,7 @@ export async function POST(request: Request) {
     }
 
     const newAppointment: Appointment = {
-      id: Date.now().toString(), // Generar un ID único (puedes usar una librería como uuid en producción)
+      id: Date.now().toString(),
       date: date.toISOString(),
       description: body.description,
       status: body.status || AppointmentStatus.PENDING,

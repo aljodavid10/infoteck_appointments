@@ -1,4 +1,3 @@
-// src/app/citas/page.tsx
 import AppointmentTable from "@/components/AppointmentTable"
 import AppointmentForm from "@/components/AppointmentForm"
 
