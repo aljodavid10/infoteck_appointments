@@ -15,7 +15,6 @@ export default function EditAppointmentPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
-  // formatea una ISO string a "YYYY-MM-DDTHH:mm" local para el input datetime-local
   const formatDateLocal = (isoDate: string) => {
     if (!isoDate) return ""
     const d = new Date(isoDate)
@@ -25,18 +24,22 @@ export default function EditAppointmentPage() {
     )}:${pad(d.getMinutes())}`
   }
 
-  // parsea la fecha del input (local "YYYY-MM-DDTHH:mm") a ISO string (UTC)
   const parseLocalToISO = (localDatetime: string) => {
     if (!localDatetime) return new Date().toISOString()
-    // new Date("YYYY-MM-DDTHH:mm") interpreta en la zona local del navegador
     return new Date(localDatetime).toISOString()
   }
 
   useEffect(() => {
-    const found = appointments.find((a) => a.id === id)
-    setAppointment(found ?? null)
-    setLoading(false)
-  }, [id, appointments])
+    if (id) {
+      fetch(`/api/appointments/${id}`)
+        .then(res => res.json())
+        .then(data => {
+          setAppointment(data)
+          setLoading(false)
+        })
+        .catch(() => setLoading(false))
+    }
+  }, [id])
 
   const validateAppointment = (appt: Appointment) => {
     if (!appt.description || !appt.description.trim())
