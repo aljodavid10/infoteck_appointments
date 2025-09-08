@@ -1,0 +1,30 @@
+[
+  {
+    "id": "2",
+    "date": "2025-09-09T14:00:00.000Z",
+    "description": "Chequeo de rutina",
+    "status": "CONFIRMED",
+    "user": "Ana Gómez"
+  },
+  {
+    "id": "cd5bad0e-c1b0-453e-8171-28815f438ef9",
+    "date": "2025-09-10T17:02:00.000Z",
+    "description": "Nueva Cita",
+    "status": "PENDING",
+    "user": "Usuario Nuevo"
+  },
+  {
+    "id": "1757353144505",
+    "date": "2025-09-10T17:02:00.000Z",
+    "description": "dasda",
+    "status": "PENDING",
+    "user": "asdasd"
+  },
+  {
+    "id": "1757353195762",
+    "date": "2025-09-18T17:02:00.000Z",
+    "description": "dasd",
+    "status": "PENDING",
+    "user": "asdasd"
+  }
+]

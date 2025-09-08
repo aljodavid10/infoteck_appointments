@@ -1,40 +1,40 @@
-import { Appointment, AppointmentStatus } from "@/types/Appointment";
-import { v4 as uuidv4 } from "uuid";
+// src/services/appointments.ts
+import { Appointment } from "../interfaces/appointment"
 
-const appointments: Appointment[] = [];
-
-export const getAppointments = (): Appointment[] => appointments;
-
-export const createAppointment = (
-  date: Date,
-  description: string
-): Appointment => {
-  if (!description.trim()) {
-    throw new Error("La descripción no puede estar vacía");
+async function handleResponse(response: Response) {
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.error || `Error ${response.status}: ${response.statusText}`);
   }
+  return response.json();
+}
 
-  if (date <= new Date()) {
-    throw new Error("La fecha debe ser futura");
-  }
+export async function fetchAppointments(): Promise<Appointment[]> {
+  const res = await fetch("/api/appointments");
+  return handleResponse(res);
+}
 
-  const newAppointment: Appointment = {
-    id: uuidv4(),
-    date,
-    description,
-    status: AppointmentStatus.PENDING,
-  };
+export async function createAppointment(data: Partial<Appointment>) {
+  const res = await fetch("/api/appointments", {
+    method: "POST",
+    body: JSON.stringify(data),
+    headers: { "Content-Type": "application/json" },
+  });
+  return handleResponse(res);
+}
 
-  appointments.push(newAppointment);
-  return newAppointment;
-};
+export async function updateAppointmentById(id: string, data: Partial<Appointment>) {
+  const res = await fetch(`/api/appointments/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+    headers: { "Content-Type": "application/json" },
+  });
+  return handleResponse(res);
+}
 
-export const updateAppointment = (
-  id: string,
-  data: Partial<Pick<Appointment, "date" | "description" | "status">>
-): Appointment => {
-  const index = appointments.findIndex((a) => a.id === id);
-  if (index === -1) throw new Error("Cita no encontrada");
-
-  appointments[index] = { ...appointments[index], ...data };
-  return appointments[index];
-};
+export async function deleteAppointmentById(id: string) {
+  const res = await fetch(`/api/appointments/${id}`, {
+    method: "DELETE",
+  });
+  return handleResponse(res);
+}

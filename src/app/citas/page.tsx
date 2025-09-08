@@ -1,52 +1,30 @@
-"use client";
+// src/app/citas/page.tsx
+import AppointmentTable from "@/components/AppointmentTable"
+import AppointmentForm from "@/components/AppointmentForm"
 
-import { useEffect, useState } from "react";
-import { Appointment } from "@/types/Appointment";
-
-export default function AppointmentsPage() {
-  const [appointments, setAppointments] = useState<Appointment[]>([]);
-  const [search, setSearch] = useState("");
-
-  useEffect(() => {
-    fetch("/api/appointments")
-      .then((res) => res.json())
-      .then((data) => setAppointments(data));
-  }, []);
-
-  const filtered = appointments.filter((a) =>
-    a.description.toLowerCase().includes(search.toLowerCase())
-  );
-
+export default function CitasPage() {
   return (
-    <div className="p-6">
-      <h1 className="text-xl font-bold mb-4">Listado de Citas</h1>
-
-      <input
-        type="text"
-        placeholder="Buscar por descripción..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="border p-2 mb-4 w-full"
-      />
-
-      <table className="border-collapse border w-full">
-        <thead>
-          <tr className="bg-gray-100">
-            <th className="border p-2">Fecha</th>
-            <th className="border p-2">Descripción</th>
-            <th className="border p-2">Estado</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filtered.map((a) => (
-            <tr key={a.id}>
-              <td className="border p-2">{new Date(a.date).toLocaleString()}</td>
-              <td className="border p-2">{a.description}</td>
-              <td className="border p-2">{a.status}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="bg-slate-50 min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 font-sans">
+      <div className="bg-white shadow-xl rounded-2xl p-6 w-full max-w-7xl">
+        <a
+          href={'/'}
+          className="flex items-center text-blue-500 hover:text-blue-700 transition-colors duration-200 mb-4"
+        >
+          <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Volver al inicio
+        </a> 
+        <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">Gestión de Citas Médicas</h1>
+        <div className="flex flex-col lg:flex-row gap-6">
+          <div className="w-full lg:w-1/3">
+            <AppointmentForm />
+          </div>
+          <div className="w-full lg:w-2/3">
+            <AppointmentTable />
+          </div>
+        </div>
+      </div>
     </div>
-  );
+  )
 }

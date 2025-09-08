@@ -1,22 +1,61 @@
-import { NextResponse } from "next/server";
-import { updateAppointment } from "@/services/appointmentsService";
+import { NextResponse } from "next/server"
+import { getAppointmentById, updateAppointment, deleteAppointment } from "@/lib/db"
 
-export async function PUT(req: Request, context: unknown) {
-  try {
-    const { params } = context as { params: { id: string } };
+// 🔹 GET una cita por ID
+export async function GET(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { id } = await context.params
+  const appointment = getAppointmentById(id)
 
-    const body = await req.json();
-    const updated = updateAppointment(params.id, {
-      date: body.date ? new Date(body.date) : undefined,
-      description: body.description,
-      status: body.status,
-    });
-
-    return NextResponse.json(updated);
-  } catch (error: unknown) {
-    if (error instanceof Error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-    return NextResponse.json({ error: "Error desconocido" }, { status: 400 });
+  if (!appointment) {
+    return NextResponse.json(
+      { error: "Cita no encontrada" },
+      { status: 404 }
+    )
   }
+
+  return NextResponse.json(appointment)
+}
+
+// 🔹 PUT actualizar cita por ID
+export async function PUT(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { id } = await context.params
+  const body = await req.json()
+
+  const updated = updateAppointment(id, {
+    ...body,
+    date: body.date ? new Date(body.date).toISOString() : undefined,
+  })
+
+  if (!updated) {
+    return NextResponse.json(
+      { error: "Cita no encontrada" },
+      { status: 404 }
+    )
+  }
+
+  return NextResponse.json(updated)
+}
+
+// 🔹 DELETE eliminar cita por ID
+export async function DELETE(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { id } = await context.params
+  const deleted = deleteAppointment(id)
+
+  if (!deleted) {
+    return NextResponse.json(
+      { error: "Cita no encontrada" },
+      { status: 404 }
+    )
+  }
+
+  return NextResponse.json({ message: "Cita eliminada con éxito", deleted })
 }
